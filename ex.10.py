@@ -1,15 +1,27 @@
-# Insertion Sort
+def bubble_sort_hand(hand):
+    hand = hand.copy()
+    n = len(hand)
+    passes = 0
 
-arr = [12, 11, 13, 5, 6]
+    for i in range(n - 1):
+        swapped = False
+        passes += 1
 
-for i in range(1, len(arr)):
-    key = arr[i]
-    j = i - 1
+        for j in range(n - i - 1):
+            if hand[j] > hand[j + 1]:
+                hand[j], hand[j + 1] = hand[j + 1], hand[j]
+                swapped = True
 
-    while j >= 0 and arr[j] > key:
-        arr[j + 1] = arr[j]
-        j -= 1
+        if not swapped:
+            break
 
-    arr[j + 1] = key
+    return hand, passes
 
-print(arr)
+
+hand = [2,4,6,8,9,11,13]
+hand.append(7)
+
+sorted_hand, passes = bubble_sort_hand(hand)
+
+print("Sorted Hand:", sorted_hand)
+print("Passes:", passes)

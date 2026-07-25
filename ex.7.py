@@ -1,16 +1,22 @@
-# Quick Sort
+priority = {
+    "ambulance": 1,
+    "bus": 2,
+    "car": 3
+}
 
-def quick_sort(arr):
-    if len(arr) <= 1:
-        return arr
+def bubble_sort_queue(queue):
+    queue = queue.copy()
+    n = len(queue)
 
-    pivot = arr[len(arr)//2]
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if priority[queue[j]] > priority[queue[j + 1]]:
+                queue[j], queue[j + 1] = queue[j + 1], queue[j]
 
-    left = [x for x in arr if x < pivot]
-    middle = [x for x in arr if x == pivot]
-    right = [x for x in arr if x > pivot]
+    return queue
 
-    return quick_sort(left) + middle + quick_sort(right)
 
-arr = [10, 7, 8, 9, 1, 5]
-print(quick_sort(arr))
+queue = ["car", "car", "bus"]
+queue.append("ambulance")
+
+print(bubble_sort_queue(queue))

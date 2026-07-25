@@ -1,12 +1,15 @@
-# Tower of Hanoi
+def bubble_sort_frames(arr):
+    arr = arr.copy()
+    n = len(arr)
 
-def tower(n, source, auxiliary, destination):
-    if n == 1:
-        print(source, "->", destination)
-        return
+    print("Initial:", arr)
 
-    tower(n-1, source, destination, auxiliary)
-    print(source, "->", destination)
-    tower(n-1, auxiliary, source, destination)
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
 
-tower(3, 'A', 'B', 'C')
+        print("Pass", i + 1, ":", arr)
+
+
+bubble_sort_frames([5,1,4,2,8])

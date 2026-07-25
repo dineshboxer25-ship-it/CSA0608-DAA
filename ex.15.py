@@ -1,20 +1,26 @@
-# Closest Pair (Brute Force)
+def insertion_sort_count_shifts(arr):
+    arr = arr.copy()
+    shifts = 0
 
-import math
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
 
-points = [(1, 2), (4, 5), (7, 8), (3, 1)]
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+            shifts += 1
 
-min_dist = float('inf')
-pair = ()
+        arr[j + 1] = key
 
-for i in range(len(points)):
-    for j in range(i + 1, len(points)):
-        d = math.sqrt((points[i][0] - points[j][0])**2 +
-                      (points[i][1] - points[j][1])**2)
+    return arr, shifts
 
-        if d < min_dist:
-            min_dist = d
-            pair = (points[i], points[j])
 
-print("Closest Pair:", pair)
-print("Distance:", min_dist)
+log = [18.2,18.5,18.9,17.9,19.1,19.4,19.0]
+
+sorted_log, shifts = insertion_sort_count_shifts(log)
+
+print("Sorted Log:")
+print(sorted_log)
+
+print("Total Shifts:", shifts)

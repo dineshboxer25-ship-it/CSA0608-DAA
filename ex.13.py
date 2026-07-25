@@ -1,11 +1,21 @@
-# Kadane's Algorithm
+def insert_price(prices, price):
+    prices = prices.copy()
+    prices.append(price)
 
-arr = [-2, -3, 4, -1, -2, 1, 5, -3]
+    i = len(prices) - 2
 
-max_current = max_global = arr[0]
+    while i >= 0 and prices[i] > price:
+        prices[i + 1] = prices[i]
+        i -= 1
 
-for i in range(1, len(arr)):
-    max_current = max(arr[i], max_current + arr[i])
-    max_global = max(max_global, max_current)
+    prices[i + 1] = price
+    return prices
 
-print(max_global)
+
+prices = []
+
+for p in [102.5,98.3,105.1,100.0,97.8]:
+    prices = insert_price(prices, p)
+
+print("Sorted Prices:")
+print(prices)

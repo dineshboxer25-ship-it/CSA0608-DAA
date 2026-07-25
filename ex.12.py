@@ -1,11 +1,21 @@
-# Brute Force Inversion Count
+def pick_up_card(hand, card):
+    hand = hand.copy()
+    hand.append(card)
 
-arr = [2, 4, 1, 3, 5]
-count = 0
+    i = len(hand) - 2
 
-for i in range(len(arr)):
-    for j in range(i + 1, len(arr)):
-        if arr[i] > arr[j]:
-            count += 1
+    while i >= 0 and hand[i] > card:
+        hand[i + 1] = hand[i]
+        i -= 1
 
-print(count)
+    hand[i + 1] = card
+    return hand
+
+
+hand = []
+
+for card in [7,2,9,4,1]:
+    hand = pick_up_card(hand, card)
+
+print("Sorted Hand:")
+print(hand)

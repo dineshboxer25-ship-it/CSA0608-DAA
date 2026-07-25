@@ -1,24 +1,25 @@
-# Recursive Binary Search
+def selection_sort_min_writes(arr):
+    arr = arr.copy()
+    swaps = 0
+    n = len(arr)
 
-def binary_search(arr, low, high, key):
-    if low <= high:
-        mid = (low + high) // 2
+    for i in range(n-1):
+        min_index = i
 
-        if arr[mid] == key:
-            return mid
-        elif key < arr[mid]:
-            return binary_search(arr, low, mid - 1, key)
-        else:
-            return binary_search(arr, mid + 1, high, key)
+        for j in range(i+1,n):
+            if arr[j] < arr[min_index]:
+                min_index = j
 
-    return -1
+        if min_index != i:
+            arr[i], arr[min_index] = arr[min_index], arr[i]
+            swaps += 1
 
-arr = [5, 10, 15, 20, 25]
-key = 20
+    return arr, swaps
 
-result = binary_search(arr, 0, len(arr) - 1, key)
 
-if result != -1:
-    print("Key found at index", result)
-else:
-    print("Key not found")
+data=[23.5,19.2,25.1,18.8,21.4]
+
+result,swaps=selection_sort_min_writes(data)
+
+print("Sorted Array:",result)
+print("Number of Swaps:",swaps)

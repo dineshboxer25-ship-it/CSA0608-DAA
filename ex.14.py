@@ -1,14 +1,26 @@
-# Fast Power
+def insert_song(playlist, song):
+    playlist = playlist.copy()
+    playlist.append(song)
 
-def power(x, n):
-    if n == 0:
-        return 1
+    i = len(playlist) - 2
 
-    half = power(x, n // 2)
+    while i >= 0 and playlist[i][1] > song[1]:
+        playlist[i + 1] = playlist[i]
+        i -= 1
 
-    if n % 2 == 0:
-        return half * half
-    else:
-        return x * half * half
+    playlist[i + 1] = song
+    return playlist
 
-print(power(2, 10))
+
+playlist = [
+    ("Intro",120),
+    ("Chill Beat",210),
+    ("Long Jam",340)
+]
+
+updated = insert_song(playlist, ("Quick Track",180))
+
+print("Updated Playlist:")
+
+for song in updated:
+    print(song)

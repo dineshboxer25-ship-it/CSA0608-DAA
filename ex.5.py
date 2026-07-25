@@ -1,16 +1,28 @@
-# Matrix Multiplication
+import time
 
-A = [[1, 2],
-     [3, 4]]
+def selection_sort(arr):
+    arr = arr.copy()
+    n = len(arr)
 
-B = [[5, 6],
-     [7, 8]]
+    for i in range(n-1):
+        min_index=i
 
-result = [[0, 0], [0, 0]]
+        for j in range(i+1,n):
+            if arr[j] < arr[min_index]:
+                min_index=j
 
-for i in range(2):
-    for j in range(2):
-        for k in range(2):
-            result[i][j] += A[i][k] * B[k][j]
+        arr[i],arr[min_index]=arr[min_index],arr[i]
 
-print(result)
+    return arr
+
+
+prices=[499,129,899,45,275,60,310,150]
+
+start=time.time()
+
+result=selection_sort(prices)
+
+end=time.time()
+
+print("Sorted Prices:",result)
+print("Execution Time:",end-start,"seconds")
